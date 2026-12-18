@@ -8,7 +8,7 @@ Proyecto desarrollado por **Leandro Saavedra** para el desafío **12 días con G
 
 - URL de entrega: https://correspondencia-santa-62357664919.us-central1.run.app
 - Dominio de presentación: https://correspondencia-santa.cloud.run
-- Código de la versión: V4.0.0 (version tecnica del codigo fuente)
+- Versión de la aplicación: V3.0.0 — Gemini + Firestore.
 
 Despliegue validado el 18/12/2026. La disponibilidad posterior depende de la vigencia de la infraestructura y su facturación; los créditos promocionales vencen el 21/12/2026. Este repositorio está destinado a la entrega pública del desafío.
 
@@ -153,12 +153,14 @@ No incluyas Markdown, bloques de código ni explicaciones fuera del objeto JSON.
 | Versión | Descripción |
 |---|---|
 | `v3.1.0` | Gemini y experiencia cinematográfica |
-| `v4.0.0` | Firestore, consentimiento, historial privado y seguridad de sesión |
+| `V3.0.0` | Gemini, Firestore, consentimiento, historial privado y seguridad de sesión |
 
-La versión `v4.0.0` identifica el commit `33968e8`. La documentación posterior se mantiene en `feature/firestore`, sin mover la etiqueta ni fusionar `main`. La interfaz conserva intencionalmente la leyenda visual V3.0; no representa la versión técnica desplegada.
+Este repositorio contiene la versión final de la aplicación presentada en el desafío 12 días con Gemini, publicada en la rama main.
 
 ---
 
 **Autor:** Leandro Saavedra · Argentina  
 **Proyecto educativo:** 12 días con Gemini · Diciembre de 2026
+
+
 
