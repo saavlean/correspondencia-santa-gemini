@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+:root {
+  --polar-night: #071321;
+  --pine-green: #123d32;
+  --christmas-red: #a51d30;
+  --gold-accent: #d4af37;
+  --parchment: #f5e8d0;
+  --cinematic-gold: #e8c785;
+  --cinematic-ink: #172735;
+}
+
+@theme inline {
+  --font-display: var(--font-display), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--polar-night);
+  color: var(--parchment);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  background-image:
+    radial-gradient(ellipse at 15% 12%, #1b685b38, transparent 45%),
+    radial-gradient(ellipse at 85% 48%, #30578030, transparent 50%),
+    linear-gradient(180deg, #071321, #102a3c 50%, #071321);
+}
+
+::selection {
+  background: #e8c785;
+  color: #172735;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-accent);
+  outline-offset: 3px;
+}
+
+/* Shared visual foundation; HTML and business logic remain unchanged. */
+@media screen {
+  #escritorio-postal {
+    scroll-margin-top: 24px;
+  }
+
+  #escritorio-postal>[aria-live] {
+    background: linear-gradient(110deg, #153c40e8, #112335ed);
+    border-color: #e8c78545;
+    box-shadow: 0 12px 35px #0003, inset 0 1px 0 #e8c78520;
+  }
+
+  #escritorio-postal section[aria-labelledby="titulo-formulario"]>div {
+    background: radial-gradient(ellipse at top left, #fff9e8, transparent 65%), linear-gradient(150deg, #f9eed9, #e9d5b1);
+    border-color: #c09a5c;
+    box-shadow: 0 24px 65px #0006, inset 0 0 0 4px #fff4da;
+  }
+
+  #escritorio-postal input:not([type="checkbox"]),
+  #escritorio-postal textarea {
+    background-color: #fffaf0;
+    border-color: #947b5866;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+
+  #escritorio-postal input:not([type="checkbox"]):focus,
+  #escritorio-postal textarea:focus {
+    border-color: #a51d30;
+    box-shadow: 0 0 0 3px #a51d301a;
+  }
+
+  #escritorio-postal button[type="submit"] {
+    background: linear-gradient(120deg, #751827, #b12c3e 55%, #861c2d);
+    border: 1px solid #cfa568;
+    box-shadow: 0 7px 18px #7c192d35, inset 0 1px 0 #ffffff35;
+    transition: box-shadow .2s ease, transform .2s ease, filter .2s ease;
+  }
+
+  #escritorio-postal button[type="submit"]:hover:not(:disabled) {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px #7c192d50;
+  }
+
+  footer.no-print {
+    background: radial-gradient(ellipse at top, #20493e65, transparent 65%), linear-gradient(#0d2131, #071321);
+    border-top-color: #e8c78555;
+  }
+}
+
+/* Ambient animation contracts used by the existing components. */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+    opacity: 0;
+  }
+
+  12%,
+  88% {
+    opacity: .75;
+  }
+
+  100% {
+    transform: translate3d(18px, 105vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes envelope-fly {
+
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(-10px) scale(1.04);
+    opacity: .95;
+  }
+}
+
+@keyframes cinematic-glimmer {
+
+  0%,
+  100% {
+    opacity: .45;
+  }
+
+  50% {
+    opacity: .9;
+  }
+}
+
+@keyframes cinematic-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.snowflake {
+  animation: snowfall linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-envelope {
+  animation: envelope-fly 1.6s ease-in-out infinite;
+}
+
+.cinematic-glimmer {
+  animation: cinematic-glimmer 4s ease-in-out infinite;
+}
+
+.cinematic-reveal {
+  animation: cinematic-reveal .65s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduce-motion,
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html:has(.reduce-motion) {
+  scroll-behavior: auto;
+}
+
+/* Print only the existing Santa postcard; no cinematic background. */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #081827 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-postcard {
+    box-shadow: none !important;
+    border: 2px solid #d4af37 !important;
+    background: #f5e8d0 !important;
+    color: #081827 !important;
+    margin: 0 auto !important;
+    max-width: 100% !important;
+    page-break-inside: avoid;
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

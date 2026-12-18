@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.env*
+npm-debug.log*
+
+*.bak
+*.tsbuildinfo
+opencode.json
+
+cloud-run-production.yaml
